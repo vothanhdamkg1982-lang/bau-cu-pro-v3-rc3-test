@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://aczkaeqonltxpzvaysar.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Bầu Cử Pro V3.0 RC3 | Đại biểu</title>
+    <link rel="stylesheet" href="voter.css?v=3.0-rc3" />
+    <script src="../config.js" defer></script>
+    <script src="voter.js?v=3.0-rc3" defer></script>
+  </head>
+  <body>
+    <header>
+      <span class="logo" aria-hidden="true"
+        ><svg
+          viewBox="0 0 32 32"
+          width="28"
+          height="28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        >
+          <path
+            d="M7 14h18l3 5v9H4v-9zM4 19h24M11 15h10M11 4h11v10H11zM14 9l2 2 3-4"
+          /></svg
+      ></span>
+      <div>
+        <strong>BẦU CỬ PRO</strong><small>ĐẠI BIỂU · V2.1 STABLE</small>
+      </div>
+      <span class="lab-tag">ONLINE</span>
+    </header>
+    <main>
+      <p class="muted">Bản ứng viên V3.0 — chưa nghiệm thu.</p>
+      <section class="panel">
+        <p class="eyebrow">BỎ PHIẾU ĐIỆN TỬ · ĐẠI BIỂU</p>
+        <h1 id="title">Tham gia phiên bầu cử</h1>
+        <p id="connection" class="connection" role="status">
+          Chưa xác minh trạng thái máy chủ
+        </p>
+        <div id="status-card" data-tone="neutral">
+          <span id="status-label" class="status-label" aria-hidden="true"
+            >ĐANG KIỂM TRA</span
+          >
+          <p id="state" role="status" aria-live="polite">
+            Đang kiểm tra đường dẫn…
+          </p>
+        </div>
+        <div id="refbox" hidden>
+          <small>Mã nhận diện thiết bị · Đưa ban tổ chức đối chiếu</small
+          ><strong id="ref"></strong
+          ><span class="ref-note"
+            >Không cần nhập lại mã trên thiết bị này.</span
+          >
+        </div>
+        <section
+          id="rejoin-panel"
+          class="rejoin-panel"
+          hidden
+          aria-label="Khôi phục phiên đại biểu"
+        >
+          <label for="rejoin-code">Mã khôi phục do trưởng ban cấp</label
+          ><input
+            id="rejoin-code"
+            type="password"
+            inputmode="text"
+            autocomplete="one-time-code"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="32"
+            placeholder="Nhập mã khôi phục 32 ký tự"
+          /><button id="rejoin" type="button">Gửi yêu cầu tham gia lại</button>
+        </section>
+        <p id="message" role="status" aria-live="polite" hidden></p>
+        <details class="help">
+          <summary>Hướng dẫn sử dụng</summary>
+          <p class="muted">
+            Giữ nguyên trình duyệt cho đến khi máy chủ xác nhận nộp phiếu thành
+            công. Nếu cần đổi thiết bị, báo ban tổ chức để xác minh chuyển
+            quyền. Không chia sẻ mã QR hoặc phiên đăng nhập.
+          </p>
+        </details>
+        <button id="join" hidden>Tham gia phòng</button
+        ><button id="refresh" class="secondary" hidden>
+          Kiểm tra trạng thái</button
+        ><button id="logout" class="secondary" hidden>
+          Đăng xuất thiết bị
+        </button>
+        <div id="ballot" hidden>
+          <div class="ballot-heading">
+            <div>
+              <span class="eyebrow">LỰA CHỌN ỨNG VIÊN</span>
+              <h2>Lá phiếu điện tử</h2>
+            </div>
+            <span id="candidate-total" class="total-chip"></span>
+          </div>
+          <p id="rule"></p>
+          <p class="muted ballot-note">
+            Chọn bằng cảm ứng hoặc nhập STT. Hai chế độ dùng chung một lá phiếu.
+            Sau khi nộp thành công, không thể sửa hay xem lại lựa chọn.
+          </p>
+          <div
+            class="mode-switch"
+            role="group"
+            aria-label="Phương thức chọn ứng viên"
+          >
+            <button type="button" id="mode-touch" aria-pressed="true">
+              Chọn cảm ứng</button
+            ><button type="button" id="mode-number" aria-pressed="false">
+              Nhập STT
+            </button>
+          </div>
+          <div id="number-panel" hidden>
+            <label for="number-input" class="number-label"
+              >Nhập số thứ tự ứng viên</label
+            >
+            <p class="muted number-help" id="number-help">
+              Ví dụ: 2 5 8. Ngăn cách bằng dấu cách, dấu phẩy hoặc xuống dòng.
+              Dùng bàn phím số bên dưới hoặc bàn phím máy tính. Enter chỉ xuống
+              dòng.
+            </p>
+            <textarea
+              id="number-input"
+              rows="2"
+              inputmode="none"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-describedby="number-help number-feedback"
+              placeholder="Ví dụ: 2 5 8"
+            ></textarea>
+            <p id="number-feedback" role="status" aria-live="polite"></p>
+            <div
+              id="number-keypad"
+              class="keypad"
+              role="group"
+              aria-label="Bàn phím số ảo"
+            >
+              <button type="button" data-key="1">1</button
+              ><button type="button" data-key="2">2</button
+              ><button type="button" data-key="3">3</button
+              ><button type="button" data-key="4">4</button
+              ><button type="button" data-key="5">5</button
+              ><button type="button" data-key="6">6</button
+              ><button type="button" data-key="7">7</button
+              ><button type="button" data-key="8">8</button
+              ><button type="button" data-key="9">9</button
+              ><button type="button" data-key="space">Dấu cách</button
+              ><button type="button" data-key="0">0</button
+              ><button type="button" data-key="backspace" aria-label="Xóa lùi">
+                ⌫ Xóa
+              </button>
+            </div>
+            <button type="button" id="number-clear" class="secondary">
+              Xóa tất cả lựa chọn
+            </button>
+            <div class="number-review">
+              <strong>Đối chiếu ứng viên đã chọn</strong>
+              <p id="number-review" class="muted" aria-live="off"></p>
+            </div>
+          </div>
+          <div id="candidates"></div>
+          <div id="vote-dock">
+            <div class="dock-inner">
+              <div class="dock-top">
+                <p id="count" aria-live="polite" aria-atomic="true"></p>
+                <span id="count-hint"></span>
+              </div>
+              <progress
+                id="selection-progress"
+                value="0"
+                max="1"
+                aria-label="Tiến độ lựa chọn"
+              ></progress>
+              <p id="dock-message" aria-hidden="true" hidden></p>
+              <button id="submit" disabled>Nộp phiếu</button>
+            </div>
+          </div>
+        </div>
+        <button id="leave" class="secondary" hidden>
+          Thoát phiên đại biểu
+        </button>
+      </section>
+    </main>
+    <footer>Tác giả: Võ Thanh Đậm · V3.0 RC3</footer>
+    <dialog
+      id="rc88-confirm"
+      aria-labelledby="rc88-title"
+      aria-describedby="rc88-text"
+    >
+      <div class="rc88-dialog-body">
+        <h2 id="rc88-title">Xác nhận</h2>
+        <p id="rc88-text"></p>
+        <div class="rc88-actions">
+          <button id="rc88-cancel" type="button" class="secondary">
+            Quay lại</button
+          ><button id="rc88-ok" type="button">Xác nhận</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
