@@ -276,11 +276,17 @@ async function v30VerifySnapshot(r){if(r.report_state==='draft')return;if(typeof
 // RC2: exact request list, operator attestation; server rechecks in one transaction.
 function rc2BatchPanel(id,out){
  $('rc2-panel')?.remove();
- if(activeRoom?.admission_mode!=='supervised'||activeRoom.status!=='waiting')return;
+ if(activeRoom?.admission_mode!=='supervised'||activeRoom.election_mode!=='test'||activeRoom.status!=='waiting')return;
  const panel=document.createElement('div');panel.id='rc2-panel';panel.className='notice';
  const title=document.createElement('strong');title.textContent='Duyệt hàng loạt có giám sát (chỉ kiểm thử)';
  const info=document.createElement('p'),b=document.createElement('button');
- const ready=Number(out.pending_count)===Number(activeRoom.voter_limit)&&Number(activeRoom.approved_count)===0;
+ const approved=Number(activeRoom.approved_count),limit=Number(activeRoom.voter_limit),pending=Number(out.pending_count);
+ const complete=Number.isSafeInteger(limit)&&limit>0&&approved===limit;
+ const ready=Number.isSafeInteger(limit)&&limit>0&&pending===limit&&approved===0;
+ if(complete){
+  info.textContent='Đã duyệt đủ '+limit+'/'+limit+' đại biểu. Có thể mở bỏ phiếu nếu đáp ứng điều kiện của phòng.';
+  panel.append(title,info);$('decision-message').after(panel);return;
+ }
  info.textContent=out.pending_count+'/'+activeRoom.voter_limit+' yêu cầu có phiên hợp lệ · '+(ready?'Đủ số lượng; cần đối chiếu người và thiết bị trước khi xác nhận.':'Chưa đủ, vượt số lượng hoặc đã cấp suất; xử lý yêu cầu trước.');
  b.type='button';b.className='primary';b.textContent='Duyệt toàn bộ đại biểu đã xác minh';b.disabled=!ready;b.onclick=()=>run(()=>rc2Batch(id));
  panel.append(title,info,b);$('decision-message').after(panel);

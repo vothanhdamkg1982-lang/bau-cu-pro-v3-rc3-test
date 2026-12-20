@@ -1,4 +1,4 @@
-/* V3.0 RC1 – versioned aggregate tally reports. No server writes, no third-party libraries. */
+/* V3.0 RC3 FINAL – versioned aggregate tally reports. No server writes, no third-party libraries. */
 'use strict';
 window.BauCuReporting=(()=>{
 const E=new TextEncoder();
@@ -9,7 +9,7 @@ const integer=v=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0;
 const text=v=>typeof v==='string'&&v.length<=2000;
 const validPercent=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100;
 const disclaimer='Biên bản tổng hợp kiểm phiếu; xem chế độ và trạng thái hồ sơ. Không tự công nhận người trúng cử; tỷ lệ trong bảng trên số phiếu nhận.';
-const release='V3.0 RC2';
+const release='V3.0 RC3 FINAL';
 const reportKicker='BẦU CỬ PRO V3.0 · BIÊN BẢN KIỂM PHIẾU';
 const credit='Tác giả phần mềm: Võ Thanh Đậm';
 const labels=['Hạng','STT','Ứng viên','Số phiếu','Tỷ lệ'];
