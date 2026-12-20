@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://aczkaeqonltxpzvaysar.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Bầu Cử Pro V3.0 RC3 | Quản trị</title>
+    <link rel="stylesheet" href="style.css?v=3.0-rc3" />
+    <script src="../config.js" defer></script>
+    <script src="../../assets/qr-local.js" defer></script>
+    <script src="../../assets/online-qr.js" defer></script>
+    <script src="reporting.js?v=3.0-rc3" defer></script>
+    <script src="candidate-excel.js" defer></script>
+    <script src="app.js?v=3.0-rc3" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"
+          ><svg width="29" height="29" viewBox="0 0 32 32" fill="none">
+            <path
+              d="M5 17h22v11H5zM10 17V6h12v11"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="m12 11 3 3 5-6M11 21h10"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+        ></span>
+        <div><strong>BẦU CỬ PRO</strong><small>TRUNG TÂM ĐIỀU HÀNH</small></div>
+      </div>
+      <div class="rc8-top-meta">
+        <span class="rc8-lab">ONLINE</span><span class="version">V3.0 RC3</span>
+      </div>
+    </header>
+    <main>
+      <div id="message" role="status" aria-live="polite" hidden></div>
+      <section id="login" class="login-grid">
+        <div class="intro">
+          <span class="eyebrow">HỆ THỐNG HỖ TRỢ BỎ PHIẾU ĐIỆN TỬ</span>
+          <h1>Trung tâm<br />điều hành bầu cử</h1>
+          <p>
+            Quản lý phòng, theo dõi tiến độ và đối chiếu kết quả kiểm phiếu trên
+            một nền tảng thống nhất.
+          </p>
+          <div class="feature">
+            ✓ Xác thực Supabase Auth<br />✓ Danh sách phòng và chi tiết<br />✓
+            Báo cáo tổng hợp sau khi khóa
+          </div>
+          <p class="muted">
+            V3 RC1 — chỉ sử dụng sau nghiệm thu và theo quy chế được phép.
+          </p>
+        </div>
+        <form id="login-form" class="panel login-form" autocomplete="off">
+          <span class="eyebrow">QUẢN TRỊ HỆ THỐNG</span>
+          <h2>Đăng nhập</h2>
+          <p class="muted">Kết nối máy chủ trực tuyến</p>
+          <p id="config-ready" class="muted" hidden>
+            Đã cấu hình Supabase. Chỉ cần email và mật khẩu.
+          </p>
+          <label id="key-label"
+            >Khóa công khai (chưa cấu hình)<input
+              id="key"
+              type="password"
+              required
+              placeholder="sb_publishable_…"
+              autocomplete="off"
+              spellcheck="false" /></label
+          ><label
+            >Email<input
+              id="email"
+              type="email"
+              required
+              autocomplete="username"
+              placeholder="Email quản trị" /></label
+          ><label
+            >Mật khẩu<input
+              id="password"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Mật khẩu tài khoản Auth" /></label
+          ><button type="submit" class="primary">Đăng nhập hệ thống</button
+          ><small class="muted"
+            >Cấu hình kết nối do quản trị viên thiết lập. Phiên chỉ giữ trong bộ
+            nhớ của trang.</small
+          >
+        </form>
+      </section>
+      <section id="dashboard" hidden>
+        <div class="rc8-shell">
+          <aside class="rc8-nav" aria-label="Điều hướng quản trị">
+            <div class="rc8-nav-head">
+              <div>
+                <span class="rc8-nav-kicker">KHÔNG GIAN</span
+                ><strong>Điều hành</strong>
+              </div>
+              <button
+                id="rc8-nav-toggle"
+                type="button"
+                aria-controls="rc8-nav-body"
+                aria-expanded="true"
+                aria-label="Thu gọn menu"
+              >
+                ‹
+              </button>
+            </div>
+            <nav id="rc8-nav-body" aria-label="Các chức năng">
+              <div class="rc8-nav-label">TỔNG QUAN</div>
+              <button type="button" data-rc8-target="overview">
+                <span aria-hidden="true">▦</span><span>Tổng quan</span>
+              </button>
+              <button type="button" data-rc8-target="create" id="rc8-create">
+                <span aria-hidden="true">＋</span><span>Tạo phòng</span>
+              </button>
+              <div class="rc8-nav-label">QUẢN LÝ PHÒNG</div>
+              <button type="button" data-rc8-group="active" aria-pressed="true">
+                <span aria-hidden="true">◉</span><span>Phòng hoạt động</span>
+              </button>
+              <button
+                type="button"
+                data-rc8-group="history"
+                aria-pressed="false"
+              >
+                <span aria-hidden="true">▤</span><span>Đã khóa / chưa lưu</span>
+              </button>
+              <button type="button" data-rc8-group="saved" aria-pressed="false">
+                <span aria-hidden="true">◇</span><span>Hồ sơ đã lưu</span>
+              </button>
+              <button
+                type="button"
+                data-rc8-group="hidden"
+                aria-pressed="false"
+              >
+                <span aria-hidden="true">◌</span><span>Phòng đã ẩn</span>
+              </button>
+              <div class="rc8-nav-label">PHÒNG ĐANG XEM</div>
+              <button type="button" data-rc8-target="detail">
+                <span aria-hidden="true">▣</span><span>Chi tiết phòng</span>
+              </button>
+              <button type="button" data-rc8-target="ops">
+                <span aria-hidden="true">⌘</span><span>Đại biểu &amp; QR</span>
+              </button>
+              <button type="button" data-rc8-target="report">
+                <span aria-hidden="true">▥</span
+                ><span>Kết quả &amp; báo cáo</span>
+              </button>
+              <button type="button" data-rc8-target="help">
+                ? Hướng dẫn sử dụng
+              </button>
+              <div class="rc8-nav-foot">
+                <small>V3 · Chưa nghiệm thu</small
+                ><small>Tác giả: Võ Thanh Đậm</small>
+              </div>
+            </nav>
+          </aside>
+          <div class="rc8-content">
+            <div class="dashhead" id="rc8-overview" tabindex="-1">
+              <div>
+                <span class="eyebrow">TRUNG TÂM ĐIỀU HÀNH</span>
+                <h1>Trung tâm điều hành</h1>
+                <p id="staff" class="muted"></p>
+              </div>
+              <div class="actions">
+                <button id="new-room" class="primary">+ Tạo phòng</button
+                ><button id="logout" class="secondary">Đăng xuất</button>
+              </div>
+            </div>
+            <p class="muted">Bản ứng viên V3.0 — chưa nghiệm thu.</p>
+            <details id="online-guide" class="panel">
+              <summary><strong>Hướng dẫn sử dụng</strong></summary>
+              <ol>
+                <li>
+                  Trưởng ban đăng nhập bằng tài khoản được cấp; tạo phiên bầu
+                  cử, chọn 1–500 đại biểu và quy tắc chọn ứng viên.
+                </li>
+                <li>
+                  Chuẩn bị phòng, tạo Smart QR có thời hạn; chỉ chia sẻ cho đại
+                  biểu được mời. Đại biểu quét bằng trình duyệt, không cần
+                  Gmail.
+                </li>
+                <li>
+                  Đối chiếu từng mã nhận diện trực tiếp, duyệt đúng người. Đủ
+                  điều kiện mới mở bỏ phiếu.
+                </li>
+                <li>
+                  Đại biểu chọn cảm ứng hoặc nhập STT, đối chiếu rồi xác nhận
+                  nộp. Không tự gửi lại khi mạng gián đoạn; kiểm tra trạng thái
+                  máy chủ.
+                </li>
+                <li>
+                  Đóng bỏ phiếu, đối chiếu kết quả, xuất báo cáo. Lưu trữ hồ sơ;
+                  không dọn phòng có phiếu.
+                </li>
+                <li>
+                  Giữ kín mã QR, không lưu mật khẩu trong mã nguồn, không công
+                  khai dữ liệu đại biểu. Tắt đăng nhập ẩn danh khi không tổ chức
+                  kiểm thử hoặc bỏ phiếu.
+                </li>
+              </ol>
+              <p class="muted">
+                Chỉ công bố bảng kiểm phiếu sau đối soát và phê duyệt độc lập.
+                RC1 chưa nghiệm thu.
+              </p>
+            </details>
+            <div class="stats" id="stats"></div>
+            <details id="rc83-overview" class="rc83-overview" open>
+              <summary>
+                <span
+                  ><strong>Bảng tổng quan</strong
+                  ><small
+                    >Trạng thái phòng và tiến độ tiếp nhận phiếu</small
+                  ></span
+                ><span class="rc83-summary-hint">Mở / thu gọn</span>
+              </summary>
+              <div class="rc83-overview-grid">
+                <section class="rc83-card" aria-labelledby="rc83-status-title">
+                  <h2 id="rc83-status-title">Trạng thái phòng</h2>
+                  <p class="muted rc83-note">
+                    Tất cả phòng được phép đọc, gồm phòng đã ẩn hoặc lưu trữ.
+                  </p>
+                  <div id="rc83-status-chart"></div>
+                </section>
+                <section
+                  class="rc83-card"
+                  aria-labelledby="rc83-progress-title"
+                >
+                  <h2 id="rc83-progress-title">Tiến độ toàn bộ phòng</h2>
+                  <p class="muted rc83-note">
+                    Tổng theo suất đại biểu của từng phòng, không phải số người
+                    duy nhất.
+                  </p>
+                  <div id="rc83-total-progress"></div>
+                </section>
+                <section
+                  class="rc83-card rc83-recent"
+                  aria-labelledby="rc83-recent-title"
+                >
+                  <h2 id="rc83-recent-title">Phòng tạo gần đây</h2>
+                  <p class="muted rc83-note">
+                    Tối đa 4 phòng, không gồm phòng đã ẩn. Chọn để mở chi tiết.
+                  </p>
+                  <div id="rc83-recent-list"></div>
+                </section>
+              </div>
+              <div class="rc83-overview-footer">
+                <small id="rc83-catalog-time">Chưa tải danh sách.</small
+                ><small
+                  >Đồng bộ 10 giây chỉ khi đang xem phòng chờ hoặc mở. Dùng Làm
+                  mới để cập nhật toàn bộ.</small
+                >
+              </div>
+            </details>
+            <div class="syncbar">
+              <label class="check"
+                ><input id="auto-refresh" type="checkbox" /> Đồng bộ tự động ·
+                10 giây</label
+              >
+              <p id="sync-status" class="muted" role="status"></p>
+              <button
+                id="toggle-sidebar"
+                class="secondary"
+                aria-expanded="true"
+                aria-controls="room-sidebar"
+              >
+                ‹ Thu gọn danh sách
+              </button>
+            </div>
+            <div class="workspace">
+              <aside class="panel" id="room-sidebar" tabindex="-1">
+                <div class="sectionhead">
+                  <h2>Danh sách phòng</h2>
+                  <button id="refresh" class="secondary">Làm mới</button>
+                </div>
+                <div class="room-tabs" role="group" aria-label="Nhóm phòng">
+                  <button type="button" data-view="active" aria-pressed="true">
+                    Hoạt động <span id="count-active">0</span></button
+                  ><button
+                    type="button"
+                    data-view="history"
+                    aria-pressed="false"
+                  >
+                    Chưa công bố <span id="count-history">0</span></button
+                  ><button type="button" data-view="saved" aria-pressed="false">
+                    Đã công bố <span id="count-saved">0</span></button
+                  ><button
+                    type="button"
+                    data-view="hidden"
+                    aria-pressed="false"
+                  >
+                    Đã ẩn <span id="count-hidden">0</span>
+                  </button>
+                </div>
+                <label for="room-search"
+                  >Tìm phòng<input
+                    id="room-search"
+                    type="search"
+                    placeholder="Tên phòng hoặc mã phòng…"
+                    autocomplete="off" /></label
+                ><label
+                  >Lọc trạng thái<select id="filter">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="draft">Bản nháp</option>
+                    <option value="waiting">Chờ bỏ phiếu</option>
+                    <option value="open">Đang bỏ phiếu</option>
+                    <option value="closed">Đã khóa</option>
+                  </select></label
+                >
+                <p id="retention-status" class="muted" role="status"></p>
+                <p id="view-note" class="muted"></p>
+                <button
+                  id="resolve-legacy-all"
+                  type="button"
+                  class="secondary"
+                  hidden
+                >
+                  Bỏ các dấu lưu cũ chưa đồng bộ</button
+                ><button
+                  id="hide-unsaved"
+                  type="button"
+                  class="secondary"
+                  hidden
+                >
+                  Ẩn các phòng đã khóa chưa lưu
+                </button>
+                <p id="rc3-summary" class="muted" role="status"></p>
+                <button id="rc3-bulk" type="button" class="secondary" hidden>
+                  Rà soát và dọn nhóm đủ điều kiện
+                </button>
+                <p
+                  id="rc31-scan-status"
+                  class="scan-status"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></p>
+                <p id="selection-note" class="muted" hidden>
+                  Phòng đang xem nằm ngoài bộ lọc.
+                </p>
+                <p id="pagination" class="muted"></p>
+                <div id="rooms"></div>
+                <div class="pager">
+                  <button id="prev" class="secondary">← Trước</button
+                  ><button id="next" class="secondary">Sau →</button>
+                </div>
+              </aside>
+              <article class="panel" id="detail" tabindex="-1">
+                <div class="empty-detail">
+                  <span class="empty-icon" aria-hidden="true">▤</span>
+                  <h2>Không gian điều hành</h2>
+                  <p class="muted">
+                    Chọn phòng bên trái để xem chi tiết hoặc tạo phiên bầu cử
+                    mới.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Tác giả: Võ Thanh Đậm <span>·</span> Bầu Cử Pro V3.0 RC3
+      <span>·</span> UTC+7
+    </footer>
+    <dialog
+      id="rc3-dialog"
+      aria-labelledby="rc3-dialog-title"
+      aria-describedby="rc3-dialog-message"
+    >
+      <div class="rc88-dialog-body">
+        <h2 id="rc3-dialog-title">Xác nhận</h2>
+        <p id="rc3-dialog-message"></p>
+        <div id="rc31-dialog-results" class="scan-results" hidden></div>
+        <label id="rc3-code-label" hidden
+          >Nhập mã xác nhận<input
+            id="rc3-code"
+            autocomplete="off"
+            spellcheck="false"
+        /></label>
+        <div class="actions">
+          <button id="rc3-cancel" class="secondary" type="button">Hủy</button
+          ><button id="rc3-ok" class="danger" type="button">Xác nhận</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
